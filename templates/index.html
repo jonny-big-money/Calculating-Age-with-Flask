@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+ <html lang="en">
+
+<head>
+    
+    <meta charset="UTF-8" />
+    
+    <meta 6 name="viewport" 7 content="width=device-width, initial-scale=1.0" 8 />
+     <title>Age Calculator</title>
+    
+    <link 11 rel="stylesheet" 12 href="/static/style.css" 13 />
+</head>
+
+<body>
+     <h1>Age Calculator</h1>
+     <form 18 action="/calculate" 19 method="POST" 20>
+         <label for="birth_year">Enter your birth year:</label>
+         <input 23 type="number" 24 id="birth_year" 25 name="birth_year" 26 required 27 /><br />
+         <button type="submit">Calculate Age</button>
+</form>
+{% if age is not none %}
+<h2>Your age is {{ age }}</h2>
+{% endif %} {% if error is not none %}
+<h2 style="color: red;">{{ error }}</h2>
+{% endif %}
+</body>
+</html>
